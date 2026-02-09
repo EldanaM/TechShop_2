@@ -46,3 +46,14 @@ class ProductViewSet(ModelViewSet):
             'status': product.status,
             'message': 'Product has been unbanned'
         }, status=200)
+    def update(self, request, *args, **kwargs):
+
+        if 'status' in request.data:
+            request.data.pop('status')
+        return super().update(request, *args, **kwargs)
+    
+    def partial_update(self, request, *args, **kwargs):
+        
+        if 'status' in request.data:
+            request.data.pop('status')
+        return super().partial_update(request, *args, **kwargs)

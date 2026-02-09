@@ -26,3 +26,8 @@ class ProductSerializer(serializers.ModelSerializer):
             'updated_at',
         ]
         read_only_fields = ['owner', 'status', 'created_at', 'updated_at']
+    
+    def update(self, instance, validated_data):
+        if 'status' in validated_data:
+            validated_data.pop('status')
+        return super().update(instance, validated_data)

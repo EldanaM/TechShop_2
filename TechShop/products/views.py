@@ -29,24 +29,20 @@ class ProductViewSet(ModelViewSet):
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
     
-    @action(detail=True, methods=['post'], url_path='ban')
-    def ban_product(self, request, pk=None):
+    @action(detail=True, methods=['post'], url_path='unban')
+    def unban_product(self, request, pk=None):
         product = self.get_object()
-        if product.status == 'banned':
+        if product.status != 'banned':
             return Response({
-                'detail': 'Product already banned'
+                'detail': 'Product is not banned'
             }, status=400)
         
-        product.status = 'banned'
+        product.status = 'active'
         product.save()
         
         return Response({
             'id': product.id,
             'name': product.name,
             'status': product.status,
-            'message': 'Product has been banned'
+            'message': 'Product has been unbanned'
         }, status=200)
-
-class Home(View):
-    def get(self, request):
-        return HttpResponse("TechShop API is working!")
